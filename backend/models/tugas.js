@@ -14,6 +14,17 @@ const byIdPengguna = async (idPengguna) => {
         'SELECT * FROM tugas WHERE id_pengguna = ?',
         [idPengguna]
     );
+
+    return rows;
+};
+
+const byIdTugas = async (idTugas) => {
+    const [rows] = await db.query(
+        'SELECT * FROM tugas WHERE id_tugas = ?',
+        [idTugas]
+    );
+
+    return rows[0];
 };
 
 module.exports = {
