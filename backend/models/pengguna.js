@@ -24,12 +24,12 @@ const byUsername = async (username) => {
         [username]
     );
 
-    return rows;
+    return rows[0];
 };
 
 const login = async (username) => {
     const [rows] = await db.query(
-        'SELECT id_pengguna, username, password WHERE username = ?',
+        'SELECT id_pengguna, username, password FROM pengguna WHERE username = ?',
         [username]
     );
 
