@@ -18,15 +18,37 @@ const byIdPengguna = async (idPengguna) => {
     return rows;
 };
 
-const byIdTugas = async (idTugas) => {
+const byIdTugas = async (idPengguna, idTugas) => {
     const [rows] = await db.query(
-        'SELECT * FROM tugas WHERE id_tugas = ?',
-        [idTugas]
+        'SELECT * FROM tugas WHERE id_pengguna = ? AND id_tugas = ?',
+        [idPengguna, idTugas]
     );
 
     return rows[0];
 };
 
-module.exports = {
+const byIdPenggunaStatus = async (idPengguna, status) => {
+    const [rows] = await db.query(
+        'SELECT * FROM tugas WHERE id_pengguna = ? AND status = ?',
+        [idPengguna, status]
+    );
 
+    return rows;
+};
+
+const hapus = async (idPengguna, idTugas) => {
+    const [result] = await db.query(
+        'DELETE FROM tugas WHERE id_pengguna = ? AND id_tugas = ?',
+        [idPengguna, idTugas]
+    );
+
+    return result;
+};
+
+module.exports = {
+    tambah,
+    byIdPengguna,
+    byIdTugas,
+    byIdPenggunaStatus,
+    hapus
 };
