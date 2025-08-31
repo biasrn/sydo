@@ -27,6 +27,15 @@ const byUsername = async (username) => {
     return rows;
 };
 
+const login = async (username) => {
+    const [rows] = await db.query(
+        'SELECT id_pengguna, username, password WHERE username = ?',
+        [username]
+    );
+
+    return rows[0];
+};
+
 const update = async (username, nama, email, telepon, idPengguna) => {
     const [result] = await db.query(
         'UPDATE pengguna SET username = ?, nama = ?, email = ?, telepon = ? WHERE id_pengguna = ?',
@@ -49,6 +58,7 @@ module.exports = {
     tambah,
     byId,
     byUsername,
+    login,
     update,
     updatePassword
 };
