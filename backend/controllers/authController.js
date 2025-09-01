@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const Pengguna = require('../models/pengguna');
+const { isDbSuccess } = require('../helpers/dbHelper');
 require('dotenv').config();
 
 const daftar = async (req, res) => {
@@ -25,9 +26,13 @@ const daftar = async (req, res) => {
         // Simpan ke database
         const result = await Pengguna.tambah(username, passwordHash, nama, email, telepon);
 
-        res.status(201).json({ message: 'Pendaftaran berhasi' });
+        if (!isDbSuccess(result)) {
+            return res.status(500).json({ message: 'Pendaftaran gagal' });
+        }
+
+        return res.status(201).json({ message: 'Pendaftaran berhasi' });
     } catch (error) {
-        res.status(500).json({ message: 'Terjadi kesalahan server' });
+        return res.status(500).json({ message: 'Terjadi kesalahan server' });
     }
 };
 
@@ -62,8 +67,10 @@ const login = async (req, res) => {
             process.env.JWT_SECRET, 
             { expiresIn: '12h' }
         );
+
+        return res.status(200).json({ token: token, message: 'Login berhasil' });
     } catch (error) {
-        res.status(500).json({ message: 'Terjadi kesalahan server' });
+        return res.status(500).json({ message: 'Terjadi kesalahan server' });
     }
 }
 
