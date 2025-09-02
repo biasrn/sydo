@@ -20,7 +20,7 @@ const byId = async (idPengguna) => {
 
 const byUsername = async (username) => {
     const [rows] = await db.query(
-        'SELECT username FROM pengguna WHERE username = ?',
+        'SELECT id_pengguna, username FROM pengguna WHERE username = ?',
         [username]
     );
 
