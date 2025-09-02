@@ -35,7 +35,7 @@ const tambah = async (req, res) => {
 const byIdTugas = async (req, res) => {
     try {
         const { idPengguna } = req.pengguna;
-        const { idTugas } = req.body;
+        const idTugas = req.params.id;
 
         // Validasi input
         if (!idPengguna || !idTugas) {
@@ -163,7 +163,7 @@ const update = async (req, res) => {
 const hapus = async (req, res) => {
     try {
         const { idPengguna } = req.pengguna;
-        const { idTugas } = req.body;
+        const idTugas = req.params.id;
 
         if (!idPengguna || !idTugas) {
             return res.status(400).json({ message: 'Semua field wajib diisi' });
