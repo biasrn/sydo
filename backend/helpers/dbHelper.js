@@ -9,5 +9,5 @@ const isDbSuccess = (result) => {
 };
 
 module.exports = {
-    isDbSuccess,
+    isDbSuccess
 };

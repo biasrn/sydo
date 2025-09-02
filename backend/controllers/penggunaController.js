@@ -27,11 +27,12 @@ const pengguna = async (req, res) => {
 
         // Simpan ke cache
         cache.set(`pengguna:${idPengguna}`, dataPengguna);
+        
         return res.json({ source: 'database', pengguna: dataPengguna });
     } catch (error) {
         return res.status(500).json({ message: 'Terjadi kesalahan server' });
     }
-}
+};
 
 const updatePengguna = async (req, res) => {
     try {
@@ -64,9 +65,9 @@ const updatePengguna = async (req, res) => {
     } catch (error) {
         return res.status(500).json({ message: 'Terjadi kesalahan server' });
     }
-}
+};
 
 module.exports = {
     pengguna,
     updatePengguna
-}
+};

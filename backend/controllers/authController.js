@@ -72,9 +72,9 @@ const login = async (req, res) => {
     } catch (error) {
         return res.status(500).json({ message: 'Terjadi kesalahan server' });
     }
-}
+};
 
 module.exports = {
     daftar,
     login
-}
+};

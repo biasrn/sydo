@@ -36,6 +36,15 @@ const byIdPenggunaStatus = async (idPengguna, status) => {
     return rows;
 };
 
+const update = async (judul, deskripsi, tenggat_waktu, status, idPengguna, idTugas) => {
+    const [result] = await db.query(
+        'UPDATE tugas SET judul = ?, deskripsi = ?, tenggat_waktu = ?, status = ? WHERE id_pengguna = ? AND id_tugas = ?',
+        [judul, deskripsi, tenggat_waktu, status, idPengguna, idTugas]
+    );
+
+    return result;
+};
+
 const hapus = async (idPengguna, idTugas) => {
     const [result] = await db.query(
         'DELETE FROM tugas WHERE id_pengguna = ? AND id_tugas = ?',
@@ -50,5 +59,6 @@ module.exports = {
     byIdPengguna,
     byIdTugas,
     byIdPenggunaStatus,
+    update,
     hapus
 };
