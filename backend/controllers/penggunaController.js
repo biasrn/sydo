@@ -1,6 +1,6 @@
 const Pengguna = require('../models/pengguna');
 const cache = require('../utils/cache');
-const { isDbSucces } = require('../helpers/dbHelper');
+const { isDbSucces, isDbSuccess } = require('../helpers/dbHelper');
 
 const pengguna = async (req, res) => {
     try {
@@ -18,7 +18,7 @@ const pengguna = async (req, res) => {
             return res.json({ source: 'cache', pengguna: dataCache });
         }
 
-        // Ambil dari cache
+        // Ambil dari database
         const dataPengguna = await Pengguna.byId(idPengguna);
 
         if (!dataPengguna) {
@@ -54,7 +54,7 @@ const updatePengguna = async (req, res) => {
         // Update database
         const result = await Pengguna.update(username, nama, email, telepon, idPengguna);
         
-        if (!isDbSucces(result)) {
+        if (!isDbSuccess(result)) {
             return res.status(404).json({ message: 'Pengguna gagal diupdate' });
         }
 

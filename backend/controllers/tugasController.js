@@ -124,7 +124,7 @@ const byIdPenggunaStatusSelesai = async (req, res) => {
 const update = async (req, res) => {
     try {
         const { idPengguna } = req.pengguna;
-        const { judul, deskripsi, tenggat_waktu, status, idTugas } = req.body;
+        const { judul, deskripsi, tenggatWaktu, status, idTugas } = req.body;
 
         if (!judul || !idTugas) {
             return res.status(400).json({ message: 'Field judul & idTugas wajib diisi' });
@@ -139,7 +139,7 @@ const update = async (req, res) => {
         // Gabungkan data lama + data baru
         const judulUpdate = judul ?? tugasLama.judul;
         const deskripsiUpdate = deskripsi ?? tugasLama.deskripsi;
-        const tenggatWaktuUpdate = tenggat_waktu ?? tugasLama.tenggatWaktu;
+        const tenggatWaktuUpdate = tenggatWaktu ?? tugasLama.tenggat_waktu;
         const statusUpdate = status ?? tugasLama.status;
 
         // Update ke database
