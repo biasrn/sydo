@@ -8,7 +8,4 @@ const login = async (formData) => {
     return axiosInstance.post('/auth/login', formData);
 };
 
-module.exports = {
-    daftar,
-    login
-};
+export { daftar, login };
