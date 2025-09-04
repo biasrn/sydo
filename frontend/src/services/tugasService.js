@@ -1,7 +1,7 @@
 import axiosInstance from "../utils/axiosInstance";
 
 const tambah = async (formData) => {
-    return axiosInstance.post('/tugas/');
+    return axiosInstance.post('/tugas/', formData);
 };
 
 const byIdPenggunaStatusPengerjaan = async () => {
@@ -17,14 +17,14 @@ const byIdTugas = async (idTugas) => {
 };
 
 const update = async (formData) => {
-    return axiosInstance.put('/tugas/');
+    return axiosInstance.put('/tugas/', formData);
 };
 
 const hapus = async (idTugas) => {
     return axiosInstance.delete(`/tugas/${idTugas}`);
 };
 
-module.exports = {
+export {
     tambah,
     byIdPenggunaStatusPengerjaan,
     byIdPenggunaStatusSelesai,

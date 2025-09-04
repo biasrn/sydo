@@ -34,12 +34,16 @@
 .button {
   background-color: #8cc63f;
   color: #ffffff;
-  width: 100%;
+  width: 40%;
   padding: 10px;
   border-radius: 20px;
   border: none;
   cursor: pointer;
   font-weight: bold;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  display: block;
 }
 
 .text {

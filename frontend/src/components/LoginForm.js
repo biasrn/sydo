@@ -1,6 +1,6 @@
 // src/components/LoginForm/LoginForm.jsx
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import styles from "./LoginForm.module.css";
 import { login } from "../services/authService";
 
@@ -22,7 +22,7 @@ const LoginForm = () => {
 
       // redirect or save token
       localStorage.setItem('token', response.data.token);
-      navigate('/pengerjaan');
+      navigate('/pengguna');
     } catch (err) {
       setError("Login gagal. Periksa kembali username dan password.");
     }
@@ -50,9 +50,11 @@ const LoginForm = () => {
         required
       />
       {error && <p className={styles.error}>{error}</p>}
-      <p className={styles.registerText}>
-        Belum Punya akun?
-      </p>
+      <Link to="/daftar">
+        <p className={styles.registerText}>
+          Belum Punya akun?
+        </p>
+      </Link>
       <button type="submit" className={styles.button}>
         Masuk
       </button>
