@@ -1,16 +1,22 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
-import redirect from './components/redirect';
-import RedirectRole from "./components/redirect";
+import DaftarPage from "./pages/DaftarPage";
+import Redirect from './components/Redirect';
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={
-            <redirect>
+            <Redirect>
               <LoginPage />
-            </redirect>
+            </Redirect>
+          }
+        />
+        <Route path="/daftar" element={
+            <Redirect>
+              <DaftarPage />
+            </Redirect>
           }
         />
       </Routes>

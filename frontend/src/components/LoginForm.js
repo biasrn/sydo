@@ -1,11 +1,13 @@
 // src/components/LoginForm/LoginForm.jsx
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./LoginForm.module.css";
 import { login } from "../services/authService";
 
 const LoginForm = () => {
   const [formData, setFormData] = useState({ username: "", password: "" });
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -17,7 +19,10 @@ const LoginForm = () => {
     try {
       const response = await login(formData);
       console.log("Login successful:", response.data);
+
       // redirect or save token
+      localStorage.setItem('token', response.data.token);
+      navigate('/pengerjaan');
     } catch (err) {
       setError("Login gagal. Periksa kembali username dan password.");
     }
