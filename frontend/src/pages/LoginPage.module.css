@@ -1,0 +1,25 @@
+/* src/pages/LoginPage.module.css */
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+.logoSection {
+  flex: 1;
+  background-color: #1e4a5f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo img {
+  width: 200px;
+}
+
+.formSection {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+}

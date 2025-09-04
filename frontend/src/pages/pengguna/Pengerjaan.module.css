@@ -1,0 +1,127 @@
+.container {
+  display: flex;
+  height: 100vh;
+  background: #f4f4f4;
+}
+
+.sidebar {
+  width: 20%;
+  background-color: #174b67;
+  color: white;
+  padding: 2rem; /* lebih besar agar elemen tidak menempel ke sisi */
+  box-sizing: border-box;
+}
+
+.logoutButton {
+  margin-top: 0.5rem;
+  background-color: #d9534f;
+  border: none;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.inputBaru {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: none;
+}
+
+.tambahButton {
+  width: 20%;
+  background-color: #a6ce39;
+  padding: 0.5rem;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.listTugas {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.tugasCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  background-color: #4b8ca7;
+  padding: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+}
+
+.tugasInfo {
+  flex: 1;
+}
+
+.tugasJudul {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.tugasTanggal {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.detailContainer {
+  width: 30%;
+  padding: 1.5rem;
+  background-color: #4b8ca7;
+  border-radius: 10px;
+  margin: 1rem;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.inputDate {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+  border: none;
+}
+
+.textareaDeskripsi {
+  width: 100%;
+  height: 150px;
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: none;
+  resize: none;
+}
+
+.buttonGroup {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.updateButton {
+  background-color: #a6ce39;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+
+.hapusButton {
+  background-color: #d9534f;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
