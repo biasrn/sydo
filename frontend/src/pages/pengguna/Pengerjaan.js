@@ -98,9 +98,9 @@ const Pengerjaan = () => {
         }
     };
 
-    const handleChecklist = async (tugas) => {
+    const handleChecklist = async (judul, idTugas) => {
         try {
-            await update({ ...tugas, status: 'selesai' });
+            await update({ judul: judul, status: 'selesai', idTugas: idTugas });
             fetchTugasPengerjaan();
         } catch (error) {
             console.error('Gagal update status tugas:', error);
@@ -155,7 +155,7 @@ const Pengerjaan = () => {
                             type="checkbox"
                             onClick={(e) => {
                                 e.stopPropagation();
-                                handleChecklist(tugas);
+                                handleChecklist(tugas.judul, tugas.id_tugas);
                             }}
                         />
                     </div>
